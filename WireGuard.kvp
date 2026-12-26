@@ -1,0 +1,12 @@
+[WireGuard]
+Interface=wg0
+Port=51820
+Subnet=10.80.0.0/24
+ServerAddress=10.80.0.1/24
+Endpoint=vpn.domain.com
+DNS=1.1.1.1, 8.8.8.8
+DefaultRouting=split
+SplitAllowedIPs=10.80.0.0/24
+NAT=true
+EnableIPv6=false
+WanInterface=auto
