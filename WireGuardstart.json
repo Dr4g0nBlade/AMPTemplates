@@ -1,7 +1,0 @@
-{
-  "Config": {
-    "Executable": "/opt/wireguard-amp/wg-manager",
-    "Arguments": "--settings settings.kvp --interface {{Interface}} --port {{Port}} --subnet {{Subnet}} --server-address {{ServerAddress}} --endpoint {{Endpoint}} --dns {{DNS}} --default-routing {{DefaultRouting}} --split-allowed-ips {{SplitAllowedIPs}} --nat {{NAT}} --enable-ipv6 {{EnableIPv6}} --wan-interface {{WanInterface}} --state-dir state --clients-dir clients",
-    "WorkingDirectory": "."
-  }
-}
