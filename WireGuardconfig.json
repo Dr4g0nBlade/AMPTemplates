@@ -1,104 +1,90 @@
-{
-  "$schema": "https://raw.githubusercontent.com/CubeCoders/AMPTemplates/main/configschema.json",
-  "Setting": [
-    {
-      "DisplayName": "Interface Name",
-      "Description": "WireGuard interface name. Must match ^wg[a-zA-Z0-9_-]{1,13}$ and be unique per AMP instance (for example wg0, wg1).",
-      "Keywords": "interface,wireguard,wg,device",
-      "FieldName": "Interface",
-      "InputType": "text",
-      "DefaultValue": "wg0",
-      "Category": "WireGuard"
-    },
-    {
-      "DisplayName": "UDP Port",
-      "Description": "UDP listen port for this instance. Must be unique across instances and allowed by both the host and provider firewalls.",
-      "Keywords": "port,udp,listen,51820",
-      "FieldName": "Port",
-      "InputType": "number",
-      "DefaultValue": "51820",
-      "Category": "WireGuard"
-    },
-    {
-      "DisplayName": "VPN Subnet",
-      "Description": "Internal VPN subnet in CIDR form (for example 10.80.0.0/24). Must not overlap another instance's subnet.",
-      "Keywords": "subnet,cidr,network",
-      "FieldName": "Subnet",
-      "InputType": "text",
-      "DefaultValue": "10.80.0.0/24",
-      "Category": "WireGuard"
-    },
-    {
-      "DisplayName": "Server Address",
-      "Description": "Server tunnel address in CIDR form, inside the VPN Subnet (for example 10.80.0.1/24).",
-      "Keywords": "server,address,ip",
-      "FieldName": "ServerAddress",
-      "InputType": "text",
-      "DefaultValue": "10.80.0.1/24",
-      "Category": "WireGuard"
-    },
-    {
-      "DisplayName": "Public Endpoint",
-      "Description": "Hostname or IP that clients use to reach this server (for example vpn.domain.com).",
-      "Keywords": "endpoint,hostname,domain,public",
-      "FieldName": "Endpoint",
-      "InputType": "text",
-      "DefaultValue": "vpn.domain.com",
-      "Category": "Networking"
-    },
-    {
-      "DisplayName": "Client DNS",
-      "Description": "Comma-separated DNS servers pushed to clients.",
-      "Keywords": "dns,resolver",
-      "FieldName": "DNS",
-      "InputType": "text",
-      "DefaultValue": "1.1.1.1, 8.8.8.8",
-      "Category": "Networking"
-    },
-    {
-      "DisplayName": "Default Routing Mode",
-      "Description": "Default routing mode for new clients: 'split' or 'full'. Can be overridden per client at creation time.",
-      "Keywords": "routing,full,split,tunnel,default",
-      "FieldName": "DefaultRouting",
-      "InputType": "text",
-      "DefaultValue": "split",
-      "Category": "Clients"
-    },
-    {
-      "DisplayName": "Split Tunnel Allowed IPs",
-      "Description": "Comma-separated CIDRs routed for split-tunnel clients by default. For example the VPN subnet itself, or a LAN subnet.",
-      "Keywords": "split,allowedips,cidr,routing",
-      "FieldName": "SplitAllowedIPs",
-      "InputType": "text",
-      "DefaultValue": "10.80.0.0/24",
-      "Category": "Clients"
-    },
-    {
-      "DisplayName": "Enable NAT (IPv4)",
-      "Description": "Enable IPv4 masquerading/forwarding for full-tunnel clients. Requires IP forwarding and WAN detection.",
-      "Keywords": "nat,masquerade,forward,ipv4",
-      "FieldName": "NAT",
-      "InputType": "text",
-      "DefaultValue": "true",
-      "Category": "Networking"
-    },
-    {
-      "DisplayName": "Enable IPv6 Full Tunnel",
-      "Description": "When true, full-tunnel clients also receive ::/0. Leave false unless the server has working IPv6 forwarding and routing.",
-      "Keywords": "ipv6,full,tunnel,forward",
-      "FieldName": "EnableIPv6",
-      "InputType": "text",
-      "DefaultValue": "false",
-      "Category": "Networking"
-    },
-    {
-      "DisplayName": "WAN Interface",
-      "Description": "Outbound interface used for NAT/forwarding. Use 'auto' to detect the default-route interface.",
-      "Keywords": "wan,interface,outbound,eth0",
-      "FieldName": "WanInterface",
-      "InputType": "text",
-      "DefaultValue": "auto",
-      "Category": "Networking"
-    }
-  ]
-}
+[
+  {
+    "DisplayName": "Interface Name",
+    "Description": "WireGuard interface name. Must match ^wg[a-zA-Z0-9_-]{1,13}$ and be unique per AMP instance.",
+    "FieldName": "Interface",
+    "InputType": "text",
+    "DefaultValue": "wg0",
+    "Category": "WireGuard"
+  },
+  {
+    "DisplayName": "UDP Port",
+    "Description": "UDP listen port for this instance. Must be unique across instances.",
+    "FieldName": "Port",
+    "InputType": "number",
+    "DefaultValue": "51820",
+    "Category": "WireGuard"
+  },
+  {
+    "DisplayName": "VPN Subnet",
+    "Description": "Internal VPN subnet in CIDR form.",
+    "FieldName": "Subnet",
+    "InputType": "text",
+    "DefaultValue": "10.80.0.0/24",
+    "Category": "WireGuard"
+  },
+  {
+    "DisplayName": "Server Address",
+    "Description": "Server tunnel address in CIDR form, inside the VPN Subnet.",
+    "FieldName": "ServerAddress",
+    "InputType": "text",
+    "DefaultValue": "10.80.0.1/24",
+    "Category": "WireGuard"
+  },
+  {
+    "DisplayName": "Public Endpoint",
+    "Description": "Hostname or IP clients use to reach this server.",
+    "FieldName": "Endpoint",
+    "InputType": "text",
+    "DefaultValue": "vpn.domain.com",
+    "Category": "Networking"
+  },
+  {
+    "DisplayName": "Client DNS",
+    "Description": "Comma-separated DNS servers pushed to clients.",
+    "FieldName": "DNS",
+    "InputType": "text",
+    "DefaultValue": "1.1.1.1, 8.8.8.8",
+    "Category": "Networking"
+  },
+  {
+    "DisplayName": "Default Routing Mode",
+    "Description": "Default routing mode for new clients: split or full.",
+    "FieldName": "DefaultRouting",
+    "InputType": "text",
+    "DefaultValue": "split",
+    "Category": "Clients"
+  },
+  {
+    "DisplayName": "Split Tunnel Allowed IPs",
+    "Description": "Comma-separated CIDRs routed for split-tunnel clients by default.",
+    "FieldName": "SplitAllowedIPs",
+    "InputType": "text",
+    "DefaultValue": "10.80.0.0/24",
+    "Category": "Clients"
+  },
+  {
+    "DisplayName": "Enable NAT (IPv4)",
+    "Description": "Enable IPv4 masquerading/forwarding for full-tunnel clients.",
+    "FieldName": "NAT",
+    "InputType": "text",
+    "DefaultValue": "true",
+    "Category": "Networking"
+  },
+  {
+    "DisplayName": "Enable IPv6 Full Tunnel",
+    "Description": "Leave false unless the server has working IPv6 forwarding and routing.",
+    "FieldName": "EnableIPv6",
+    "InputType": "text",
+    "DefaultValue": "false",
+    "Category": "Networking"
+  },
+  {
+    "DisplayName": "WAN Interface",
+    "Description": "Outbound interface used for NAT/forwarding. Use auto to detect the default route.",
+    "FieldName": "WanInterface",
+    "InputType": "text",
+    "DefaultValue": "auto",
+    "Category": "Networking"
+  }
+]
