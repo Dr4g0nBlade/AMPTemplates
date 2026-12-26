@@ -1,11 +1,12 @@
-{
-  "Ports": [
-    {
-      "Name": "WireGuard UDP",
-      "Description": "WireGuard UDP listen port. Keep this in sync with the Port setting.",
-      "Port": 51820,
-      "Protocol": "UDP",
-      "Required": true
-    }
-  ]
-}
+[
+  {
+    "Protocol": "UDP",
+    "Port": 51820,
+    "Offset": 0,
+    "Range": 1,
+    "Ref": "WireGuardPort",
+    "Name": "WireGuard UDP",
+    "Description": "WireGuard UDP listen port",
+    "ChildPorts": null
+  }
+]
